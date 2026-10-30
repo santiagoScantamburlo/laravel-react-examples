@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import { BookOpen, FlaskConical, FolderGit2, LayoutGrid } from 'lucide-react';
+import ExamplesController from '@/actions/App/Http/Controllers/Examples/ExamplesController';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -21,6 +22,11 @@ const mainNavItems: NavItem[] = [
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Inertia examples',
+        href: ExamplesController.index(),
+        icon: FlaskConical,
     },
 ];
 

@@ -4,7 +4,9 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
 import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
+import ExamplesLayout from '@/layouts/examples/layout';
 import SettingsLayout from '@/layouts/settings/layout';
+import { registerHttpInterceptors } from '@/lib/http-interceptors';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -18,6 +20,10 @@ void createInertiaApp({
                 return AuthLayout;
             case name.startsWith('settings/'):
                 return [AppLayout, SettingsLayout];
+            case name.startsWith('errors/'):
+                return null;
+            case name.startsWith('examples/'):
+                return [AppLayout, ExamplesLayout];
             default:
                 return AppLayout;
         }
@@ -35,6 +41,8 @@ void createInertiaApp({
         color: '#4B5563',
     },
 });
+
+registerHttpInterceptors();
 
 // This will set light / dark mode on load...
 initializeTheme();

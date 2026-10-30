@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Inertia\ExceptionResponse;
+use Inertia\Inertia;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,6 +26,26 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureInertiaErrorPages();
+    }
+
+    /**
+     * Render common HTTP errors as the `errors/show` Inertia page.
+     * JSON clients and local debug 500s keep their default response.
+     */
+    protected function configureInertiaErrorPages(): void
+    {
+        Inertia::handleExceptionsUsing(function (ExceptionResponse $response): ?ExceptionResponse {
+            $status = $response->statusCode();
+
+            if ($response->request->expectsJson()
+                || ! in_array($status, [403, 404, 419, 500, 503], true)
+                || ($status === 500 && config('app.debug'))) {
+                return null;
+            }
+
+            return $response->render('errors/show', ['status' => $status])->withSharedData();
+        });
     }
 
     /**

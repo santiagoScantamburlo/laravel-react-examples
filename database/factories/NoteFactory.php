@@ -1,0 +1,45 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Note;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends Factory<Note>
+ */
+class NoteFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'title' => fake()->sentence(4),
+            'body' => fake()->paragraph(),
+            'category' => fake()->randomElement(['laravel', 'inertia', 'react']),
+            'likes_count' => 0,
+            'attachment_path' => null,
+            'published_at' => now(),
+        ];
+    }
+
+    /**
+     * Indicate that the note is published.
+     */
+    public function published(): static
+    {
+        return $this->state(fn (): array => ['published_at' => now()]);
+    }
+
+    /**
+     * Indicate that the note is a draft.
+     */
+    public function unpublished(): static
+    {
+        return $this->state(fn (): array => ['published_at' => null]);
+    }
+}
